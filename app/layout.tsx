@@ -1,40 +1,24 @@
-import type { Metadata } from "next";
-import { Geist } from "next/font/google";
-import { ThemeProvider } from "next-themes";
+import type { Metadata, Viewport } from "next";
+import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
 
-const defaultUrl = process.env.VERCEL_URL
-  ? `https://${process.env.VERCEL_URL}`
-  : "http://localhost:3000";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(defaultUrl),
   title: "Người Giữ Vườn",
+  description: "Trông vườn và tìm người hái cà phê ở Tân Hà, Phúc Thọ (Lâm Hà).",
 };
+export const viewport: Viewport = { themeColor: "#245D40", viewportFit: "cover" };
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const font = Be_Vietnam_Pro({
+  variable: "--font-be-vietnam",
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin", "vietnamese"],
   display: "swap",
-  subsets: ["latin", "latin-ext"],
 });
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.variable} font-sans antialiased`}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
-      </body>
+    <html lang="vi">
+      <body className={`${font.variable} font-sans antialiased`}>{children}</body>
     </html>
   );
 }
